@@ -1,4 +1,17 @@
-/* עיצוב כללי */
+/* צבעים וגדלים שחוזרים בכל האתר */
+
+:root {
+    --blue: #245cc5;
+    --blue-dark: #19499f;
+    --blue-soft: #eaf1ff;
+    --navy: #1b2559;
+    --text: #2b3554;
+    --muted: #5d687e;
+    --bg: #eef2f9;
+    --card: #ffffff;
+    --line: #e7ebf3;
+    --radius: 20px;
+}
 
 * {
     box-sizing: border-box;
@@ -6,578 +19,584 @@
 
 body {
     margin: 0;
-    font-family: 'Heebo', Arial, sans-serif;
-    background-color: #f5f7fa;
-    color: #243447;
+    font-family: 'Rubik', Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    font-size: 15px;
 }
 
-/* כותרת ולוגו */
+
+/* כותרת עליונה ותפריט */
 
 header {
-    background-color: #243b6b;
-    color: white;
-    padding: 20px 40px;
+    background-color: var(--card);
+    padding: 18px 40px 6px;
 }
 
 .logo {
-    font-size: 24px;
-    font-weight: bold;
     margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--navy);
 }
 
-/* תפריט */
+/* האות P של הלוגו בריבוע כחול */
+.logo-icon {
+    background-color: var(--blue);
+    color: white;
+    padding: 4px 11px;
+    border-radius: 10px;
+    margin-left: 6px;
+}
 
 nav {
     display: flex;
-    gap: 30px;
-    background-color: white;
-    padding: 15px 40px;
-    border-bottom: 1px solid #ddd;
+    gap: 6px;
+    background-color: var(--card);
+    padding: 10px 40px 16px;
+    border-bottom: 1px solid var(--line);
 }
 
 nav a {
-    color: #243b6b;
+    color: var(--muted);
     text-decoration: none;
-    font-size: 16px;
-    font-weight: bold;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 12px;
+}
+
+nav a:hover {
+    color: var(--blue);
 }
 
 /* העמוד שבו נמצאים */
 nav a.active {
-    color: #2563eb;
+    background-color: var(--blue-soft);
+    color: var(--blue);
 }
 
-/* צבע כשעוברים עם העכבר */
-nav a:hover {
-    color: #2563eb;
-}
 
 /* תוכן העמוד */
 
 main {
     max-width: 1100px;
-    margin: 25px auto;
-    padding: 20px;
+    margin: 0 auto;
+    padding: 30px 20px;
 }
 
-/* כותרות */
-
 h1 {
-    color: #243b6b;
-    font-size: 32px;
+    color: var(--navy);
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 24px;
 }
 
 h2 {
-    color: #243b6b;
-    font-size: 24px;
+    color: var(--navy);
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0 0 16px;
 }
 
 h3 {
-    color: #243b6b;
-    font-size: 20px;
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 600;
+    margin: 24px 0 12px;
 }
 
-/* פסקאות */
+h4 {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    margin: 20px 0 10px;
+}
 
 p {
-    line-height: 1.7;
+    line-height: 1.6;
 }
+
+/* כל אזור בעמוד הוא כרטיס לבן */
+section {
+    background-color: var(--card);
+    border-radius: var(--radius);
+    padding: 26px;
+    margin-bottom: 20px;
+    border: 1px solid var(--line);
+}
+
 
 /* כפתורים */
 
 .btn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 180px;
-    padding: 12px 24px;
+    padding: 8px 16px;
+    text-align: center;
     border: none;
-    border-radius: 8px;
+    border-radius: 12px;
+    background-color: var(--blue-soft);
+    color: var(--blue);
+    font-family: 'Rubik', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
     text-decoration: none;
-    font-size: 16px;
-    font-weight: bold;
-    font-family: 'Heebo', Arial, sans-serif;
 }
 
-/* כפתור כחול */
+.btn:hover {
+    background-color: #dbe6ff;
+}
 
 .btn-primary {
-    background-color: #243b6b;
+    background-color: var(--blue);
     color: white;
+    padding: 12px 24px;
+    font-size: 15px;
 }
-
-/* צבע כשעוברים עם העכבר */
 
 .btn-primary:hover {
-    background-color: #1a2d52;
+    background-color: var(--blue-dark);
 }
+
+/* מחיקה, דחייה וביטול */
+.btn-danger {
+    background-color: #fdeeee;
+    color: #a92d2d;
+}
+
+.btn-danger:hover {
+    background-color: #fadede;
+}
+
 
 /* טפסים */
 
 form {
-    background-color: white;
-    padding: 30px;
-    border-radius: 10px;
-    max-width: 450px;
-    margin: 20px auto;
-    border: 1px solid #ddd;
+    margin: 0;
 }
-
-/* רווח בין השדות */
 
 .form-group {
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
-
-/* שמות השדות */
 
 label {
     display: block;
-    font-weight: bold;
-    margin-bottom: 8px;
-    color: #243b6b;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
 }
-
-/* שדות למילוי */
 
 input {
     width: 100%;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 16px;
-    font-family: 'Heebo', Arial, sans-serif;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background-color: #f7f9fd;
+    font-family: 'Rubik', Arial, sans-serif;
+    font-size: 15px;
+    color: var(--text);
 }
-
-/* מסגרת כחולה כשלוחצים על שדה */
 
 input:focus {
-    border-color: #243b6b;
+    border-color: var(--blue);
+    background-color: white;
 }
 
-/* הודעות שגיאה */
+/* שדות באותה שורה במחשב */
+.form-row {
+    display: flex;
+    gap: 12px;
+}
+
+.form-row .form-group {
+    flex: 1;
+    min-width: 0;
+}
+
+/* הכפתור הראשי של טופס ברוחב מלא */
+form .btn-primary {
+    width: 100%;
+    margin-top: 6px;
+}
 
 .error-msg {
-    color: red;
-    font-size: 14px;
+    display: block;
+    color: #a92d2d;
+    font-size: 13px;
+    margin-top: 4px;
 }
 
-/* כפתורים בטופס */
-
-form .btn {
-    margin-top: 10px;
+/* הודעות משוב אחרי פעולה */
+.message {
+    color: var(--blue);
+    font-weight: 500;
+    margin: 0;
 }
 
-/* חיפוש חניה */
 
-/* רווח מעל אזור החיפוש */
-
-#search-section {
-    margin-top: 20px;
-}
-
-#search-section h2 {
-    margin-top: 0;
-}
-
-/* טופס חיפוש */
-
-#search-form {
-    max-width: 650px;
-}
-
-/* כפתור חיפוש */
-
-#search-form .btn {
-    width: 200px;
-    margin: 20px auto 0;
-}
-
-/* כרטיסי חניה */
-
-.parking-card {
-    background-color: white;
-    padding: 20px;
-    margin-bottom: 15px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-}
-
-/* צבעים לפי מצב החניה */
-
-/* העיצוב של מצב החניה */
+/* תגיות סטטוס */
 
 .status {
-    padding: 5px 10px;
-    border-radius: 6px;
-    font-size: 14px;
-    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
 }
 
-/* חניה פנויה */
-
-.status-free {
-    background-color: #d4edda;
-    color: #155724;
-}
-
-/* בקשה שאושרה */
-
+.status-free,
 .status-approved {
-    background-color: #d4edda;
-    color: #155724;
+    background-color: #e3f6ea;
+    color: #17683a;
 }
 
-/* בקשה שמחכה לאישור */
-
-.status-pending {
-    background-color: #e2e3e5;
-    color: #555;
+.status-pending,
+.status-occupied {
+    background-color: #eef0f4;
+    color: #6b7489;
 }
-
-/* בקשה שנדחתה */
 
 .status-rejected {
-    background-color: #f8d7da;
-    color: #721c24;
+    background-color: #fdeeee;
+    color: #a92d2d;
 }
-
-/* חניה שהושאלה */
 
 .status-borrowed {
-    background-color: #fff3cd;
-    color: #856404;
+    background-color: #fff1e0;
+    color: #99500b;
 }
 
-/* הרכב נמצא בחניה */
-.status-occupied {
-    background-color: #e2e3e5;
-    color: #555;
+
+/* רשימות (בקשות ויציאות) */
+
+ul {
+    padding: 0;
+    margin: 0;
 }
+
+li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+li p {
+    margin: 0;
+    width: 100%;
+}
+
+
+/* טבלאות */
+
+table {
+    width: 100%;
+    margin: 8px 0 16px;
+}
+
+th {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: right;
+    padding: 10px 8px;
+}
+
+td {
+    padding: 12px 8px;
+}
+
+td .btn {
+    margin: 3px 0 3px 6px;
+}
+
+
 
 /* תחתית העמוד */
 
 footer {
     text-align: center;
     padding: 20px;
-    color: #666;
-    font-size: 14px;
+    color: var(--muted);
+    font-size: 13px;
 }
 
-/* התאמה לטלפון */
 
-@media (max-width: 600px) {
+/* עמוד הפתיחה */
 
-    /* תפריט */
-
-    nav {
-        display: flex;
-        justify-content: space-around;
-        gap: 10px;
-        padding: 15px 10px;
-    }
-
-    nav a {
-        font-size: 14px;
-        text-align: center;
-    }
-
-    /* כותרת עליונה */
-
-    header {
-        padding: 20px;
-    }
-
-    .logo {
-        font-size: 22px;
-    }
-
-    /* התוכן */
-
-    main {
-        margin: 10px auto;
-        padding: 15px;
-    }
-
-    /* כותרות */
-
-    h1 {
-        font-size: 28px;
-    }
-
-    h2 {
-        font-size: 22px;
-    }
-
-    /* טפסים */
-
-    form {
-        width: 100%;
-        padding: 20px;
-    }
-
-    /* כפתור חיפוש */
-
-    #search-form .btn {
-        width: 100%;
-    }
-
-    /* כרטיסי חניה */
-
-    .parking-card {
-        padding: 15px;
-    }
-}
-
-/* הרשמה */
-
-/* טופס ההרשמה */
-#register-form {
-    max-width: 550px;
-}
-
-/* כותרות בטופס ההרשמה */
-#register-form h2 {
-    font-size: 22px;
-    margin-bottom: 20px;
-    color: #243b6b;
-}
-
-/* כפתור הרשמה */
-#register-form .btn {
-    width: 100%;
-    margin-top: 20px;
-}
-
-/* קישור להתחברות */
-#register-form + p {
+.welcome-page section {
+    max-width: 560px;
+    margin: 60px auto;
+    padding: 50px 40px;
     text-align: center;
 }
 
-/* צבע הקישור להתחברות */
-#register-form + p a {
-    color: #243b6b;
-    font-weight: bold;
+.welcome-page h1 {
+    font-size: 32px;
 }
 
-/* החניה שלי */
-
-/* החלקים בעמוד */
-#parking-status-section,
-#leave-section,
-#pending-section,
-#bookings-section,
-#counter-section {
-    background-color: white;
-    padding: 25px;
-    margin-bottom: 25px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
+.welcome-page p {
+    color: var(--muted);
+    margin-bottom: 30px;
 }
 
-/* כותרות החלקים */
-#parking-status-section h2,
-#leave-section h2,
-#pending-section h2,
-#bookings-section h2,
-#counter-section h2 {
-    margin-top: 0;
+
+/* התחברות והרשמה */
+
+.auth-page section {
+    max-width: 460px;
+    margin: 20px auto;
 }
 
-/* מצב החניה */
-#parking-status-section {
-    background-color: #eef3fb;
-    border: 1px solid #c5d5ee;
+.auth-page section > p {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 0;
 }
 
-/* טפסים בחניה שלי */
-#leave-section form {
-    max-width: 600px;
-    margin: 20px 0;
+.auth-page a {
+    color: var(--blue);
+    font-weight: 500;
 }
 
-/* כפתורים בטפסים */
-#leave-section form .btn {
+#register-form h2 {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 500;
+    margin: 24px 0 12px;
+}
+
+
+/* חיפוש חניה: טור אחד באמצע המסך */
+
+.search-page {
+    max-width: 720px;
+}
+
+/* כרטיס חניה בתוצאות */
+.parking-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    background-color: #f7f9fd;
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+}
+
+.parking-card h3 {
     width: 100%;
+    margin: 0;
 }
-/* בחירת ימים */
+
+.parking-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* כפתור "שלח בקשה" בצד השני של הכרטיס */
+.parking-card .btn {
+    margin-right: auto;
+    padding: 9px 18px;
+    font-size: 14px;
+}
+
+#my-requests-section li .btn {
+    margin-right: auto;
+}
+
+
+/* החניה שלי: טור אחד באמצע המסך, כמו באפליקציה */
+
+.parking-page {
+    max-width: 720px;
+}
+
+/* כרטיס מצב החניה */
+#parking-status-section {
+    background-color: var(--blue);
+    color: white;
+}
+
+#parking-status-section h2 {
+    color: white;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+#parking-status-section p {
+    margin: 0;
+}
+
+#availability-form p {
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
 
 /* בחירת ימים */
-
 .days-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 20px;
+    gap: 8px;
+    margin-bottom: 6px;
 }
-
-/* הימים ותיבות הסימון */
 
 .days-group label {
     display: flex;
     align-items: center;
-    gap: 5px;
-    margin-bottom: 0;
+    gap: 6px;
+    margin: 0;
+    padding: 8px 12px;
+    background-color: #f7f9fd;
+    border: 1px solid var(--line);
+    border-radius: 12px;
 }
-
-/* גודל התיבות */
 
 .days-group input {
     width: auto;
+    margin: 0;
 }
 
-/* טבלאות */
-
-table {
-    width: 100%;
-    margin: 20px 0;
-    border: 1px solid #ddd;
-    border-spacing: 0;
+#active-leave p {
+    margin: 12px 0 8px;
 }
-
-/* כותרות הטבלה */
-
-th {
-    background-color: #243b6b;
-    color: white;
-    padding: 12px;
-    text-align: right;
-}
-
-/* תאים בטבלה */
-
-td {
-    padding: 12px;
-    border-bottom: 1px solid #ddd;
-}
-
-/* צבע כשעוברים עם העכבר */
-
-tr:hover {
-    background-color: #f5f7fa;
-}
-
 
 /* לשוניות ההזמנות */
-
 .tabs {
     display: flex;
-    gap: 10px;
+    gap: 4px;
+    background-color: #f2f5fb;
+    padding: 4px;
+    border-radius: 14px;
+    margin-bottom: 8px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 11px;
+    background-color: transparent;
+    color: var(--muted);
+    font-family: 'Rubik', Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.tab-btn.active {
+    background-color: white;
+    color: var(--blue);
+}
+
+/* הלשוניות של העמוד, מתחת לכרטיס מצב החניה */
+.page-tabs {
+    background-color: var(--card);
+    border: 1px solid var(--line);
     margin-bottom: 20px;
 }
 
-/* לשונית רגילה */
-
-.tab-btn {
-    background-color: #e2e3e5;
-    color: #243b6b;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    font-weight: bold;
-    font-family: 'Heebo', Arial, sans-serif;
-}
-
-/* הלשונית שנבחרה */
-
-.tab-btn.active {
-    background-color: #243b6b;
+/* מספר הבקשות שממתינות */
+.badge {
+    padding: 1px 7px;
+    margin-right: 4px;
+    border-radius: 10px;
+    background-color: var(--blue);
     color: white;
+    font-size: 12px;
 }
 
-/* צבע כשעוברים עם העכבר */
-
-.tab-btn:hover {
-    background-color: #c5d5ee;
+/* בתוך הלשוניות כבר ברור מה מוצג */
+#future-bookings h3,
+#history-bookings h3 {
+    display: none;
 }
 
-
-/* מונה עזרה לשכנים */
-
+/* מונה ההדדיות */
 #counter-section {
-    background-color: #fff3e0;
-    border: 1px solid #ffe0b2;
-    text-align: center;
+    background-color: #fff6ea;
+    border: none;
 }
 
-/* טקסט המונה */
+#counter-section h2 {
+    color: #99500b;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
 
 .counter {
-    font-size: 20px;
-    color: #856404;
+    margin: 0;
+    color: var(--text);
 }
-
-/* מספר הפעמים שעזרנו */
 
 .counter strong {
-    font-size: 28px;
-    color: #243b6b;
+    font-size: 30px;
+    color: #99500b;
+    margin: 0 4px;
 }
 
 
-/* החניה שלי בטלפון */
+/* טלפון */
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
 
-    /* מרווחים קטנים יותר בטלפון */
-
-    #parking-status-section,
-    #leave-section,
-    #pending-section,
-    #bookings-section,
-    #counter-section {
-        padding: 15px;
+    header {
+        padding: 14px 16px 4px;
     }
-
-    /* לשוניות אחת מתחת לשנייה */
-
-    .tabs {
-        flex-direction: column;
-    }
-
-    /* לשוניות ברוחב מלא */
-
-    .tab-btn {
-        width: 100%;
-    }
-
-    /* פחות רווח בין הימים */
-
-    .days-group {
-        gap: 10px;
-    }
-
-    /* טבלה קטנה יותר בטלפון */
-
-    th, td {
-        padding: 8px;
-        font-size: 12px;
-    }
-}
-
-/* תפריט בתחתית הטלפון */
-
-@media (max-width: 600px) {
 
     nav {
-        position: fixed;
-        bottom: 0;
-        width: 100%;
-        background-color: white;
-        border-top: 1px solid #ddd;
-        display: flex;
-        justify-content: space-around;
-        padding: 15px 10px;
+        padding: 8px 12px 12px;
     }
 
     nav a {
-        font-size: 14px;
-        text-align: center;
+        padding: 8px 12px;
     }
 
-    /* רווח בתחתית כדי שהתפריט לא יסתיר תוכן */
-    body {
-        padding-bottom: 70px;
+    /* טבלאות צפופות יותר כדי שייכנסו ברוחב המסך */
+    th,
+    td {
+        padding: 10px 4px;
+        font-size: 13px;
     }
+
+    main {
+        padding: 20px 14px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    section {
+        padding: 20px 18px;
+        border-radius: 18px;
+    }
+
+    /* שדות זה מתחת לזה */
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .tab-btn {
+        padding: 10px 4px;
+        font-size: 13px;
+    }
+
+    .welcome-page section {
+        margin: 20px auto;
+        padding: 36px 24px;
+    }
+}
+
+/* התאמות למסכים צרים: מאפשרים גלילה בתוך טבלה ולא בכל העמוד. */
+.btn, .tab-btn { cursor: pointer; }
+.btn:focus, .tab-btn:focus, nav a:focus { outline: 2px solid var(--navy); }
+@media (max-width: 480px) {
+    nav, .tabs { flex-wrap: wrap; }
+    .page-tabs .tab-btn { flex: 1 1 40%; }
+    table { display: block; overflow-x: auto; }
+    .parking-card .btn { width: 100%; margin-right: 0; }
 }
